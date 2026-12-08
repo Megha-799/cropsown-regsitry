@@ -76,6 +76,8 @@ def test_corrected_keys_win_over_earlier_seeds_and_new_keys_keep_local_values():
      "Black cumin, Irrigation, 10 hectares"),
     ({"commodity": "CROP_MARJORAM_OREGANO", "season": "CROP_SEASON_BELG"}, "Marjoram / oregano, Belg"),
     ({"commodity": "CROP_LEMON_SCENTED_EUCALYPTUS"}, "Lemon-scented eucalyptus"),
+    ({"commodity": "CROP_COW_PEA_FORAGE", "season": "SEASON_MEHER"}, "Cow pea, Meher"),
+    ({"commodity": "CROP_FORAGE_SOYABEAN"}, "Forage Soyabean"),
     ({"commodity": "Maize", "season": "Meher"}, "Maize, Meher"),
     ({"planned_date": "2026-06-15"}, ""),
 ])
@@ -329,6 +331,8 @@ class StoredNameTests(unittest.IsolatedAsyncioTestCase):
                 ("CROP_BLACK_CUMIN", "SEASON_IRRIGATION", date(2025, 12, 1), Decimal("10")),
                 ("CROP_MARJORAM_OREGANO", "CROP_SEASON_BEGA", date(2026, 1, 1), Decimal("0.25")),
                 ("CROP_LEMON_SCENTED_EUCALYPTUS", None, date(2026, 1, 1), Decimal("3")),
+                ("CROP_COW_PEA_FORAGE", "SEASON_MEHER", None, None),
+                ("CROP_FORAGE_SOYABEAN", None, date(2026, 1, 1), None),
                 ("CROP_MAIZE", "SEASON_MEHER", date(2026, 6, 15), Decimal("100")),
             ]
             for commodity, season, planned, area in cases:

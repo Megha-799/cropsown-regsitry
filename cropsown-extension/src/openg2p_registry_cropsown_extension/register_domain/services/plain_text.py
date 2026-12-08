@@ -4,8 +4,8 @@ A record name is stored and shown in lists, headers and tasks, so it reads
 "Maize, Meher 2026" and not "CROP_MAIZE SEASON_MEHER". The name is built inside
 the ORM event that saves a record, which cannot call Master Data, so the words
 come from the code itself: the list prefix goes, underscores become spaces and
-the first letter is a capital. Two commodity codes whose Master Data label
-carries punctuation are listed below. The same rule is written in SQL in
+the first letter is a capital. The commodity codes whose Master Data label is
+not those words (punctuation, a dropped or capitalised word) are listed below. The same rule is written in SQL in
 meta_data/zz-oan/86_readable_lists.sql, which rewrites names stored before the
 change; tests/test_readable_lists.py checks both give the same words.
 """
@@ -20,6 +20,9 @@ SEASON_PREFIXES = ("CROP_SEASON_", "SEASON_")
 COMMODITY_LABELS = {
     "CROP_MARJORAM_OREGANO": "Marjoram / oregano",
     "CROP_LEMON_SCENTED_EUCALYPTUS": "Lemon-scented eucalyptus",
+    # Gen1 names since openg2p-data #94.
+    "CROP_COW_PEA_FORAGE": "Cow pea",
+    "CROP_FORAGE_SOYABEAN": "Forage Soyabean",
 }
 
 

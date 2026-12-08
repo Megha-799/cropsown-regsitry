@@ -142,6 +142,8 @@ DECLARE
     crop text := CASE btrim(coalesce(commodity, ''))
         WHEN 'CROP_MARJORAM_OREGANO' THEN 'Marjoram / oregano'
         WHEN 'CROP_LEMON_SCENTED_EUCALYPTUS' THEN 'Lemon-scented eucalyptus'
+        WHEN 'CROP_COW_PEA_FORAGE' THEN 'Cow pea'
+        WHEN 'CROP_FORAGE_SOYABEAN' THEN 'Forage Soyabean'
         ELSE pg_temp.list_code_words(commodity, ARRAY['CROP_']) END;
     season_words text := pg_temp.list_code_words(season, ARRAY['CROP_SEASON_', 'SEASON_']);
     area text := CASE WHEN planned_area IS NULL THEN '' ELSE trim_scale(planned_area)::text || ' hectares' END;
